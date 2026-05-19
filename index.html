@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Moroccan Beauty Secret</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #b8892a;
+      --gold-light: #d4aa5a;
+      --cream: #fdf6ed;
+      --sand: #e8d5b0;
+      --dark: #1a1008;
+      --text: #3a2a14;
+      --white: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+    /* ── ANNOUNCEMENT ── */
+    .announcement {
+      background: var(--gold); color: #fff;
+      text-align: center; padding: 10px 20px;
+      font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    }
+    .announcement a { color: #fff; font-weight: 700; margin-left: 12px; text-decoration: underline; cursor: pointer; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--cream);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 60px;
+      border-bottom: 1px solid var(--sand);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; color: var(--text); transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .logo { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .logo-icon { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center top; border: 2px solid var(--gold); box-shadow: 0 2px 10px rgba(184,137,42,.3); background: #f5efe3; margin-bottom: 4px; }
+    .logo-title { font-family: 'Amiri', serif; font-weight: 700; font-size: 20px; color: #000; line-height: 1.2; }
+    .logo-sub { font-family: 'Amiri', serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+    .nav-icons { display: flex; gap: 18px; align-items: center; }
+    .nav-icons button { background: none; border: none; cursor: pointer; font-size: 18px; color: var(--text); transition: color .2s; }
+    .nav-icons button:hover { color: var(--gold); }
+    .cart-btn { position: relative; }
+    .cart-count { position: absolute; top: -6px; right: -8px; background: var(--gold); color: #fff; width: 18px; height: 18px; border-radius: 50%; font-size: 10px; display: flex; align-items: center; justify-content: center; }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 88vh;
+      background: linear-gradient(135deg, #1a0e05 0%, #2d1a08 50%, #1a0e05 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(184,137,42,.18) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-content { display: flex; flex-direction: column; justify-content: center; padding: 80px 60px; z-index: 1; }
+    .hero-eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px,5vw,62px); font-weight: 300; line-height: 1.15; color: var(--cream); margin-bottom: 18px; }
+    .hero-title em { font-style: italic; color: var(--gold-light); }
+    .hero-desc { font-size: 14px; line-height: 1.8; color: rgba(253,246,237,.65); max-width: 400px; margin-bottom: 32px; }
+    .hero-badges { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 36px; }
+    .hero-badges li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(253,246,237,.8); }
+    .hero-badges li::before { content: '✦'; color: var(--gold); font-size: 10px; }
+    .btn-primary { display: inline-block; background: var(--gold); color: #fff; padding: 14px 34px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: background .25s, transform .2s; font-family: 'Lato', sans-serif; border-radius: 2px; }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .hero-image { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .hero-img-placeholder { width: 100%; height: 100%; background: linear-gradient(160deg,#3d2008,#1a0e05); display: flex; align-items: center; justify-content: center; }
+    .hero-product-card { background: rgba(253,246,237,.07); border: 1px solid rgba(184,137,42,.3); border-radius: 4px; padding: 24px; text-align: center; backdrop-filter: blur(10px); max-width: 280px; }
+    .hero-product-card img { width: 100%; height: 200px; object-fit: contain; border-radius: 4px; margin-bottom: 14px; background: rgba(255,255,255,.05); }
+    .hero-product-label { font-family: 'Amiri', serif; font-size: 12px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
+    .hero-product-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: var(--cream); margin: 6px 0 4px; }
+    .hero-product-volume { font-size: 11px; color: rgba(253,246,237,.5); letter-spacing: 2px; }
+    .floating-badge { position: absolute; bottom: 50px; right: 28px; background: var(--cream); border-radius: 4px; padding: 12px 16px; box-shadow: 0 8px 32px rgba(0,0,0,.35); display: flex; align-items: center; gap: 10px; animation: float 4s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .floating-badge-icon { font-size: 26px; }
+    .floating-badge-text { font-size: 12px; line-height: 1.4; color: var(--text); }
+    .floating-badge-text strong { display: block; font-size: 13px; }
+
+    /* ── SECTION HEADERS ── */
+    .section-header { text-align: center; padding: 60px 20px 36px; }
+    .section-eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px,4vw,50px); font-weight: 300; color: var(--dark); margin-bottom: 10px; }
+    .section-sub { font-size: 14px; color: #8a7060; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+    /* ── PRODUCTS ── */
+    .products-section { background: var(--cream); padding: 0 40px 80px; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    /* Featured card spans all 4 cols */
+    .products-grid .product-card:first-child { grid-column: span 4; }
+    @media (max-width: 900px) {
+      .products-grid { grid-template-columns: repeat(2,1fr); }
+      .products-grid .product-card:first-child { grid-column: span 2; flex-direction: column; display: flex; }
+      .products-grid .product-card:first-child img { height: 200px !important; }
+    }
+    @media (max-width: 600px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .products-grid .product-card:first-child { grid-column: span 1; }
+      nav { padding: 12px 16px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-image { display: none; }
+      .products-section { padding: 0 16px 60px; }
+    }
+
+    .product-card { background: #fff; border-radius: 4px; overflow: hidden; transition: transform .25s, box-shadow .25s; cursor: pointer; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,16,8,.12); }
+    .product-img { height: 190px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+    .product-img img { width: 100%; height: 100%; object-fit: contain; padding: 10px; background: #faf7f2; }
+    .product-img-bg-1 { background: #f0e8d8; }
+    .product-img-bg-2 { background: #e8f0e0; }
+    .product-img-bg-3 { background: #f0e0d8; }
+    .product-img-bg-4 { background: #e8e0f0; }
+    .product-img-bg-5 { background: #f0f0e0; }
+    .product-img-bg-6 { background: #e0f0f0; }
+    .product-img-bg-7 { background: #f0e8f0; }
+    .product-img-bg-8 { background: #e8f0e8; }
+    .product-img-bg-9 { background: #f0e8e0; }
+    .product-info { padding: 16px; }
+    .product-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+    .product-desc { font-size: 11px; color: #8a7060; line-height: 1.5; margin-bottom: 10px; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--gold); }
+    .product-stars { color: var(--gold); font-size: 11px; }
+    .btn-shop { display: block; width: calc(100% - 32px); margin: 0 16px 16px; background: var(--dark); color: var(--cream); border: none; padding: 11px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: 'Lato', sans-serif; transition: background .2s; border-radius: 2px; }
+    .btn-shop:hover { background: var(--gold); }
+
+    /* ── FEATURED CARD (Nila Powder) ── */
+    .featured-card {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border: 2px solid var(--gold); position: relative;
+      background: #fff; border-radius: 4px; overflow: hidden;
+    }
+    .featured-badge { position: absolute; top: 14px; left: 14px; background: var(--gold); color: #fff; padding: 5px 14px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; z-index: 2; border-radius: 2px; }
+    .featured-card img { width: 100%; height: 340px; object-fit: contain; background: #faf5ec; padding: 20px; }
+    .featured-info { display: flex; flex-direction: column; justify-content: center; padding: 40px 36px; }
+    .featured-eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .featured-name { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--dark); margin-bottom: 10px; }
+    .featured-desc { font-size: 13px; line-height: 1.8; color: #5a4030; margin-bottom: 16px; }
+    .featured-tags { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+    .featured-tags span { font-size: 11px; color: #8a7060; }
+    .featured-price { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; color: var(--gold); margin-bottom: 4px; }
+    .featured-stars { font-size: 14px; color: var(--gold); margin-bottom: 20px; }
+    .featured-btn { display: inline-block; background: var(--dark); color: var(--cream); border: none; padding: 14px 32px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: 'Lato', sans-serif; transition: background .2s; border-radius: 2px; }
+    .featured-btn:hover { background: var(--gold); }
+
+    /* ── FEATURES STRIP ── */
+    .features-strip { background: var(--dark); display: flex; justify-content: center; padding: 36px 60px; }
+    .feature-item { display: flex; align-items: center; gap: 12px; padding: 0 36px; border-right: 1px solid rgba(184,137,42,.25); flex: 1; }
+    .feature-item:last-child { border-right: none; }
+    .feature-icon { font-size: 26px; }
+    .feature-text h4 { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; color: var(--cream); margin-bottom: 2px; }
+    .feature-text p { font-size: 11px; color: rgba(253,246,237,.5); letter-spacing: 1px; }
+
+    /* ── ABOUT ── */
+    .about-band { display: grid; grid-template-columns: 1fr 1fr; min-height: 460px; }
+    .about-img { background: linear-gradient(135deg,#2d1a08,#4a2f15); display: flex; align-items: center; justify-content: center; font-size: 100px; }
+    .about-content { background: #e8d5b0; display: flex; flex-direction: column; justify-content: center; padding: 70px 56px; }
+    .about-content .section-eyebrow,.about-content .section-title { text-align: left; }
+    .about-body { font-size: 14px; line-height: 1.9; color: #5a4030; margin-bottom: 28px; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--cream); padding: 70px 60px; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1100px; margin: 0 auto; }
+    .testimonial-card { background: #fff; border: 1px solid var(--sand); border-radius: 4px; padding: 28px; }
+    .t-stars { color: var(--gold); font-size: 13px; margin-bottom: 12px; }
+    .t-text { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-style: italic; color: var(--dark); line-height: 1.7; margin-bottom: 16px; }
+    .t-author { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .t-location { font-size: 11px; color: #a09080; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter { background: linear-gradient(135deg,#1a0e05,#2d1a08); padding: 70px 60px; text-align: center; }
+    .newsletter .section-title { color: var(--cream); }
+    .newsletter .section-sub { color: rgba(253,246,237,.6); }
+    .newsletter-form { display: flex; max-width: 460px; margin: 32px auto 0; }
+    .newsletter-form input { flex: 1; padding: 14px 18px; background: rgba(255,255,255,.08); border: 1px solid rgba(184,137,42,.4); border-right: none; color: var(--cream); font-size: 13px; font-family: 'Lato', sans-serif; outline: none; border-radius: 2px 0 0 2px; }
+    .newsletter-form input::placeholder { color: rgba(253,246,237,.4); }
+    .newsletter-form button { padding: 14px 26px; background: var(--gold); color: #fff; border: none; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: 'Lato', sans-serif; transition: background .2s; border-radius: 0 2px 2px 0; }
+    .newsletter-form button:hover { background: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark); padding: 56px 60px 28px; color: rgba(253,246,237,.6); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 44px; margin-bottom: 44px; }
+    .footer-brand p { font-size: 13px; line-height: 1.8; max-width: 260px; margin-bottom: 18px; }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a { width: 34px; height: 34px; border: 1px solid rgba(184,137,42,.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); text-decoration: none; font-size: 14px; transition: background .2s; }
+    .footer-social a:hover { background: var(--gold); color: #fff; }
+    .footer-col h4 { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--cream); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col ul a { font-size: 13px; color: rgba(253,246,237,.55); text-decoration: none; transition: color .2s; }
+    .footer-col ul a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(184,137,42,.2); padding-top: 22px; display: flex; justify-content: space-between; font-size: 12px; }
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ── CART ── */
+    .cart-overlay { position: fixed; inset: 0; background: rgba(26,16,8,.6); z-index: 200; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-drawer { position: fixed; top: 0; right: -420px; width: 420px; height: 100vh; background: var(--cream); z-index: 201; transition: right .35s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(0,0,0,.2); }
+    .cart-drawer.open { right: 0; }
+    .cart-header { padding: 22px 26px; border-bottom: 1px solid var(--sand); display: flex; justify-content: space-between; align-items: center; }
+    .cart-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; }
+    .cart-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 18px 24px; }
+    .cart-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--sand); }
+    .cart-item-img { width: 64px; height: 64px; background: var(--sand); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; overflow: hidden; }
+    .cart-item-img img { width: 100%; height: 100%; object-fit: contain; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+    .cart-item-price { font-size: 13px; color: var(--gold); font-weight: 700; }
+    .cart-item-qty { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+    .qty-btn { width: 26px; height: 26px; background: var(--sand); border: none; cursor: pointer; border-radius: 50%; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+    .qty-num { font-size: 13px; }
+    .cart-footer { padding: 18px 24px; border-top: 1px solid var(--sand); }
+    .cart-total { display: flex; justify-content: space-between; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; margin-bottom: 14px; }
+    .btn-checkout { width: 100%; background: var(--gold); color: #fff; border: none; padding: 15px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: 'Lato', sans-serif; border-radius: 2px; transition: background .2s; }
+    .btn-checkout:hover { background: var(--gold-light); }
+
+    /* ── TOAST ── */
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--dark); color: var(--cream); padding: 13px 26px; border-radius: 4px; font-size: 13px; letter-spacing: 1px; box-shadow: 0 8px 30px rgba(0,0,0,.3); z-index: 300; transition: transform .3s; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      nav { padding: 14px 20px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-image { display: none; }
+      .features-strip { flex-wrap: wrap; gap: 0; }
+      .feature-item { border-right: none; border-bottom: 1px solid rgba(184,137,42,.2); padding: 18px 0; }
+      .about-band { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-card img { height: 220px !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement">
+  Free shipping on orders over ₹1,099 · Pure Moroccan ingredients
+  <a onclick="showToast('🌿 Shop our collection!')">Shop Now</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="logo">
+    <img class="logo-icon" src="images/logo.png" alt="Moroccan Beauty Secret Logo" />
+    <span class="logo-title">السر الجمالي المغربي</span>
+    <span class="logo-sub">Moroccan Beauty Secret</span>
+  </div>
+  <div class="nav-icons">
+    <button title="Search">🔍</button>
+    <button class="cart-btn" onclick="toggleCart()" title="Cart">
+      🛒 <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#fff;padding:6px 16px;border-radius:2px;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;font-weight:700;">🏆 #1 Bestseller</div>
+    <p class="hero-eyebrow">Ancient Moroccan Rituals</p>
+    <h1 class="hero-title">Meet the Ancient<br><em>Nila Powder</em><br>Ritual</h1>
+    <p class="hero-desc">Our most-loved product — Moroccan Nila (Indigo) Powder has been used in Hammams for centuries to brighten, soften, and deeply cleanse skin. Pure, unprocessed, incredibly effective.</p>
+    <ul class="hero-badges">
+      <li>Traditional Hammam & Spa Formula</li>
+      <li>100% Pure Indigo — No Additives</li>
+      <li>Brightens & Evens Skin Tone</li>
+      <li>Deeply Cleanses & Softens</li>
+      <li>Loved by 10,000+ Customers</li>
+    </ul>
+    <a href="#products" class="btn-primary">Shop Rituals</a>
+  </div>
+  <div class="hero-image">
+    <div class="hero-img-placeholder">
+      <div class="hero-product-card">
+        <img src="images/nila-powder.png" alt="Nila Powder" />
+        <p class="hero-product-label">★ Bestseller ★</p>
+        <p class="hero-product-name">Nila Powder</p>
+        <p class="hero-product-volume">Traditional Moroccan Mask · 100g</p>
+      </div>
+    </div>
+    <div class="floating-badge">
+      <span class="floating-badge-icon">⭐</span>
+      <div class="floating-badge-text">
+        <strong>Over 2,400 Five-Star Reviews</strong>
+        India's favourite Moroccan ritual.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products-section">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Our Collection</p>
+    <h2 class="section-title">Beauty Rituals</h2>
+    <p class="section-sub">Handcrafted offerings rooted in centuries of Moroccan tradition.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- FEATURED: Nila Powder -->
+    <div class="product-card featured-card reveal">
+      <div class="featured-badge">🏆 Bestseller</div>
+      <img src="images/nila-powder.png" alt="Nila Powder" style="height:340px;" />
+      <div class="featured-info">
+        <p class="featured-eyebrow">Most Loved · Traditional Moroccan</p>
+        <p class="featured-name">Nila Powder</p>
+        <p class="featured-desc">Pure Moroccan Indigo Powder — the ancient Hammam secret for luminous, softened skin. Used in baths, spas & traditional rituals for centuries. Mix with water or rose water for a silky mask.</p>
+        <div class="featured-tags">
+          <span>✦ 100% Pure Indigo</span>
+          <span>✦ No Preservatives</span>
+          <span>✦ 100g Jar</span>
+        </div>
+        <p class="featured-price">₹1,299</p>
+        <p class="featured-stars">★★★★★ (2,400+)</p>
+        <button class="featured-btn" onclick="addToCart('Nila Powder', 1299, 'images/nila-powder.png')">Add to Ritual →</button>
+      </div>
+    </div>
+
+    <!-- Moroccan Oil Serum -->
+    <div class="product-card reveal" style="transition-delay:.05s">
+      <div class="product-img product-img-bg-1"><img src="images/moroccan-oil-serum.png" alt="Moroccan Oil Serum" /></div>
+      <div class="product-info">
+        <p class="product-name">Moroccan Oil Serum</p>
+        <p class="product-desc">Hydrating anti-frizz infused finishing spray — liquid gold for silky, luminous hair.</p>
+        <div class="product-footer">
+          <span class="product-price">₹899</span>
+          <span class="product-stars">★★★★★</span>
+        </div>
+      </div>
+      <button class="btn-shop" onclick="addToCart('Moroccan Oil Serum', 899, 'images/moroccan-oil-serum.png')">Add to Ritual →</button>
+    </div>
+
+    <!-- Rhassoul Clay Mask -->
+    <div class="product-card reveal" style="transition-delay:.1s">
+      <div class="product-img product-img-bg-2"><img src="images/rhassoul-clay.png" alt="Rhassoul Clay Mask" /></div>
+      <div class="product-info">
+        <p class="product-name">Rhassoul Clay Mask</p>
+        <p class="product-desc">100% natural Rhassoul clay powder — cleansing, purifying & balancing for face, body & hair.</p>
+        <div class="product-footer">
+          <span class="product-price">₹799</span>
+          <span class="product-stars">★★★★★</span>
+        </div>
+      </div>
+      <button class="btn-shop" onclick="addToCart('Rhassoul Clay Mask', 799, 'images/rhassoul-clay.png')">Add to Ritual →</button>
+    </div>
+
+    <!-- Brightening Neela Soap -->
+    <div class="product-card reveal" style="transition-delay:.15s">
+      <div class="product-img product-img-bg-3"><img src="images/neela-soap.png" alt="Brightening Neela Soap" /></div>
+      <div class="product-info">
+        <p class="product-name">Brightening Neela Soap</p>
+        <p class="product-desc">Handmade Moroccan Nila soap — soothing indigo bar for brightened, softened & even-toned skin.</p>
+        <div class="product-footer">
+          <span class="product-price">₹499</span>
+          <span class="product-stars">★★★★★</span>
+        </div>
+      </div>
+      <button class="btn-shop" onclick="addToCart('Brightening Neela Soap', 499, 'images/neela-soap.png')">Add to Ritual →</button>
+    </div>
+
+    <!-- Aker Fassi Powder -->
+    <div class="product-card reveal" style="transition-delay:.2s">
+      <div class="product-img product-img-bg-4"><img src="images/aker-fassi.png" alt="Aker Fassi Powder" /></div>
+      <div class="product-info">
+        <p class="product-name">Aker Fassi Powder</p>
+        <p class="product-desc">Natural lip & cheek stain from poppy petals & pomegranate — the ancient Moroccan blush secret.</p>
+        <div class="product-footer">
+          <span class="product-price">₹499</span>
+          <span class="product-stars">★★★★★</span>
+        </div>
+      </div>
+      <button class="btn-shop" onclick="addToCart('Aker Fassi Powder', 499, 'images/aker-fassi.png')">Add to Ritual →</button>
+    </div>
+
+    <!-- Sidr Powder -->
+    <div class="product-card reveal" style="transition-delay:.05s">
+      <div class="product-img product-img-bg-5"><img src="images/sidr-powder.png" alt="Sidr Powder" /></div>
+      <div class="product-info">
+        <p class="product-name">Sidr Powder</p>
+        <p class="product-desc">Traditional cleansing treatment for skin & hair — pure lotus berry powder from Morocco.</p>
+        <div class="product-footer">
+          <span class="product-price">₹499</span>
+          <span class="product-stars">★★★★★</span>
+        </div>
+      </div>
+      <button class="btn-shop" onclick="addToCart('Sidr Powder', 499, 'images/sidr-powder.png')">Add to Ritual →</button>
+    </div>
+
+    <!-- Hair Fall Shampoo -->
+    <div class="product-card reveal" style="transition-delay:.1s">
+      <div class="product-img product-img-bg-6"><img src="images/hair-fall-shampoo.png" alt="Moroccan Argan Oil Shampoo" /></div>
+      <div class="product-info">
+        <p class="product-name">Moroccan Argan Shampoo</p>
+        <p class="product-desc">Helps restore dry & damaged hair — may improve shine & smoothness. 500ml paraben-free.</p>
+        <div class="product-footer">
+          <span class="product-price">₹399</span>
+          <span class="product-stars">★★★★★</span>
+        </div>
+      </div>
+      <button class="btn-shop" onclick="addToCart('Moroccan Argan Shampoo', 399, 'images/hair-fall-shampoo.png')">Add to Ritual →</button>
+    </div>
+
+    <!-- Tebrima Powder -->
+    <div class="product-card reveal" style="transition-delay:.15s">
+      <div class="product-img product-img-bg-7"><img src="images/tribima-powder.png" alt="Tebrima Powder" /></div>
+      <div class="product-info">
+        <p class="product-name">Tebrima Powder</p>
+        <p class="product-desc">100% natural blend with Aker Fassi & herbs — traditional Moroccan beauty ritual powder.</p>
+        <div class="product-footer">
+          <span class="product-price">₹499</span>
+          <span class="product-stars">★★★★★</span>
+        </div>
+      </div>
+      <button class="btn-shop" onclick="addToCart('Tebrima Powder', 499, 'images/tribima-powder.png')">Add to Ritual →</button>
+    </div>
+
+    <!-- Neela Face Mask -->
+    <div class="product-card reveal" style="transition-delay:.2s">
+      <div class="product-img product-img-bg-8"><img src="images/neela-face-mask.png" alt="Neela Face Mask" /></div>
+      <div class="product-info">
+        <p class="product-name">Neela Face Mask</p>
+        <p class="product-desc">Instant brightening Nila cream — lightens, moisturises & reduces dark circles & sun damage.</p>
+        <div class="product-footer">
+          <span class="product-price">₹499</span>
+          <span class="product-stars">★★★★★</span>
+        </div>
+      </div>
+      <button class="btn-shop" onclick="addToCart('Neela Face Mask', 499, 'images/neela-face-mask.png')">Add to Ritual →</button>
+    </div>
+
+    <!-- Moroccan Hair Growth Serum -->
+    <div class="product-card reveal" style="transition-delay:.25s">
+      <div class="product-img product-img-bg-9"><img src="images/sidr-hair-serum.png" alt="Moroccan Hair Growth Serum" /></div>
+      <div class="product-info">
+        <p class="product-name">Hair Growth Serum</p>
+        <p class="product-desc">Promotes hair growth & improves scalp health — Sidr-infused thick hair growth formula. 30ml.</p>
+        <div class="product-footer">
+          <span class="product-price">₹699</span>
+          <span class="product-stars">★★★★★</span>
+        </div>
+      </div>
+      <button class="btn-shop" onclick="addToCart('Hair Growth Serum', 699, 'images/sidr-hair-serum.png')">Add to Ritual →</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="feature-item"><span class="feature-icon">🌿</span><div class="feature-text"><h4>100% Natural</h4><p>No parabens or sulfates</p></div></div>
+  <div class="feature-item"><span class="feature-icon">🇲🇦</span><div class="feature-text"><h4>Made in Morocco</h4><p>Directly from cooperatives</p></div></div>
+  <div class="feature-item"><span class="feature-icon">♻️</span><div class="feature-text"><h4>Eco Packaging</h4><p>Recyclable glass & cork</p></div></div>
+  <div class="feature-item"><span class="feature-icon">🚚</span><div class="feature-text"><h4>Free Shipping</h4><p>On orders over ₹1,099</p></div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about-band">
+  <div class="about-img">🕌</div>
+  <div class="about-content">
+    <p class="section-eyebrow reveal">Our Story</p>
+    <h2 class="section-title reveal">Secrets Passed<br>Through Generations</h2>
+    <p class="about-body reveal">
+      Deep in the medinas of Marrakech and the argan groves of Souss-Massa, Moroccan women have carried beauty rituals for thousands of years — whispered recipes of oils, clays, and flowers never written down.
+      <br><br>
+      Moroccan Beauty Secret was born to honor those traditions. Every product is formulated with a Moroccan grandmother's wisdom and a modern woman's standards: traceable, pure, and breathtakingly effective.
+    </p>
+    <a href="#products" class="btn-primary reveal">Discover the Collection</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Testimonials</p>
+    <h2 class="section-title">From Our Community</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <p class="t-stars">★★★★★</p>
+      <p class="t-text">"The Nila Powder transformed my skin in two weeks. I've never felt so radiant — it's like bottling the Moroccan sun."</p>
+      <p class="t-author">Layla M.</p><p class="t-location">Mumbai, India</p>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:.1s">
+      <p class="t-stars">★★★★★</p>
+      <p class="t-text">"I've tried countless clay masks. The Rhassoul is the only one that actually makes my pores invisible. Reordering forever."</p>
+      <p class="t-author">Priya K.</p><p class="t-location">Delhi, India</p>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:.2s">
+      <p class="t-stars">★★★★★</p>
+      <p class="t-text">"The Sidr Powder left my hair incredibly soft and shiny. Such a beautiful natural alternative to chemical shampoos!"</p>
+      <p class="t-author">Fatima N.</p><p class="t-location">Hyderabad, India</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="section-header" style="padding-top:0">
+    <p class="section-eyebrow">Join the Ritual</p>
+    <h2 class="section-title">Beauty Secrets, Delivered</h2>
+    <p class="section-sub">Subscribe for exclusive blends, Moroccan beauty traditions, and members-only offers.</p>
+  </div>
+  <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+    <input type="email" placeholder="Your email address" required id="emailInput" />
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <p style="font-family:'Amiri',serif;color:var(--cream);font-size:18px;margin-bottom:10px;font-weight:700;">السر الجمالي المغربي</p>
+      <p>Pure Moroccan beauty traditions, bottled with love and shipped across India.</p>
+      <div class="footer-social">
+        <a href="#" title="Instagram">📸</a>
+        <a href="#" title="TikTok">🎵</a>
+        <a href="#" title="Facebook">📘</a>
+        <a href="#" title="Pinterest">📌</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Nila Powder</a></li>
+        <li><a href="#">Hair Care</a></li>
+        <li><a href="#">Clay & Masks</a></li>
+        <li><a href="#">Serums & Oils</a></li>
+        <li><a href="#">Gift Sets</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="#">Our Ingredients</a></li>
+        <li><a href="#">Ritual Guides</a></li>
+        <li><a href="#">Skin Quiz</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="mailto:hello@moroccanbeautysecret.com">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Moroccan Beauty Secret. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Ritual Bag</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p style="text-align:center;color:#a09080;padding:40px 0;font-style:italic;">Your bag is empty</p>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button class="btn-checkout" onclick="showToast('✨ Checkout coming soon!')">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  let cart = [];
+
+  function addToCart(name, price, img) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) { existing.qty++; }
+    else { cart.push({ name, price, qty: 1, img }); }
+    renderCart();
+    updateCartCount();
+    showToast(`${name} added to your ritual bag ✦`);
+    toggleCart();
+  }
+
+  function renderCart() {
+    const el = document.getElementById('cartItems');
+    const footer = document.getElementById('cartFooter');
+    if (!cart.length) {
+      el.innerHTML = '<p style="text-align:center;color:#a09080;padding:40px 0;font-style:italic;">Your bag is empty</p>';
+      footer.style.display = 'none'; return;
+    }
+    footer.style.display = 'block';
+    el.innerHTML = cart.map((item, i) => `
+      <div class="cart-item">
+        <div class="cart-item-img"><img src="${item.img}" alt="${item.name}" /></div>
+        <div class="cart-item-info">
+          <p class="cart-item-name">${item.name}</p>
+          <p class="cart-item-price">₹${item.price}</p>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${i},-1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
+          </div>
+        </div>
+      </div>`).join('');
+    document.getElementById('cartTotal').textContent = '₹' + cart.reduce((s,i) => s + i.price * i.qty, 0).toLocaleString('en-IN');
+  }
+
+  function changeQty(index, delta) {
+    cart[index].qty += delta;
+    if (cart[index].qty < 1) cart.splice(index, 1);
+    renderCart(); updateCartCount();
+  }
+
+  function updateCartCount() {
+    document.getElementById('cartCount').textContent = cart.reduce((s,i) => s + i.qty, 0);
+  }
+
+  function toggleCart() {
+    document.getElementById('cartDrawer').classList.toggle('open');
+    document.getElementById('cartOverlay').classList.toggle('open');
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  function handleNewsletterSubmit(e) {
+    e.preventDefault();
+    showToast(`🌹 Welcome! We'll send secrets to ${document.getElementById('emailInput').value}`);
+    e.target.reset();
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

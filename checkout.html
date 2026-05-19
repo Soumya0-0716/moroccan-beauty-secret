@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout · Moroccan Beauty Secret</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #b8892a;
+      --gold-light: #d4aa5a;
+      --cream: #fdf6ed;
+      --sand: #e8d5b0;
+      --dark: #1a1008;
+      --text: #3a2a14;
+      --muted: #8a7060;
+      --white: #ffffff;
+      --error: #c0392b;
+      --success: #2e7d32;
+      --border: #ddd0bc;
+      --input-bg: #fffdf9;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 48px;
+      border-bottom: 1px solid rgba(184,137,42,.3);
+    }
+    .topbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .topbar-logo img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); }
+    .topbar-logo-text { display: flex; flex-direction: column; }
+    .topbar-logo-ar { font-family: 'Amiri', serif; font-weight: 700; font-size: 16px; color: var(--cream); line-height: 1; }
+    .topbar-logo-en { font-family: 'Amiri', serif; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+    .topbar-steps { display: flex; align-items: center; gap: 0; }
+    .step { display: flex; align-items: center; gap: 8px; padding: 6px 18px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(253,246,237,.4); cursor: default; }
+    .step.active { color: var(--gold); }
+    .step.done { color: rgba(253,246,237,.6); }
+    .step-num { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+    .step.active .step-num { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .step.done .step-num { background: rgba(184,137,42,.3); }
+    .step-divider { width: 30px; height: 1px; background: rgba(184,137,42,.25); }
+    .topbar-secure { display: flex; align-items: center; gap: 6px; font-size: 11px; color: rgba(253,246,237,.5); letter-spacing: 1px; }
+
+    /* ── LAYOUT ── */
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 0;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      align-items: start;
+    }
+
+    /* ── FORM SIDE ── */
+    .form-side { padding-right: 52px; }
+    .form-section { margin-bottom: 36px; }
+    .form-section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 4px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--sand);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .form-section-title span { font-size: 13px; color: var(--gold); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-row.single { grid-template-columns: 1fr; }
+    .form-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label {
+      font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--muted); font-weight: 700;
+    }
+    .field label .req { color: var(--gold); margin-left: 2px; }
+    .field input, .field select {
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 3px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-family: 'Lato', sans-serif;
+      color: var(--text);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .field input::placeholder { color: #c4b09a; }
+    .field input:focus, .field select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184,137,42,.12);
+    }
+    .field input.error { border-color: var(--error); }
+    .field .error-msg { font-size: 11px; color: var(--error); display: none; }
+    .field input.error + .error-msg,
+    .field select.error + .error-msg { display: block; }
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: '▾'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--gold); pointer-events: none; font-size: 14px;
+    }
+    .select-wrap select { padding-right: 36px; cursor: pointer; }
+    .field-hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* Phone row with flag/prefix */
+    .phone-wrap { display: flex; gap: 0; }
+    .phone-prefix {
+      background: var(--sand); border: 1.5px solid var(--border); border-right: none;
+      border-radius: 3px 0 0 3px; padding: 13px 14px;
+      font-size: 13px; color: var(--muted); white-space: nowrap;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .phone-wrap input { border-radius: 0 3px 3px 0; flex: 1; }
+
+    /* Address sub-label */
+    .address-sub { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+
+    /* Checkbox */
+    .checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 4px; }
+    .checkbox-row input[type="checkbox"] {
+      width: 17px; height: 17px; border: 1.5px solid var(--border);
+      border-radius: 3px; accent-color: var(--gold);
+      flex-shrink: 0; margin-top: 1px; cursor: pointer;
+    }
+    .checkbox-row label { font-size: 13px; color: var(--muted); cursor: pointer; line-height: 1.5; }
+
+    /* Divider ornament */
+    .ornament { text-align: center; color: var(--gold); font-size: 14px; letter-spacing: 10px; margin: 28px 0 20px; opacity: .5; }
+
+    /* Submit button */
+    .btn-continue {
+      width: 100%; background: var(--dark); color: var(--cream);
+      border: none; padding: 17px; font-size: 13px; letter-spacing: 2.5px;
+      text-transform: uppercase; cursor: pointer; font-family: 'Lato', sans-serif;
+      transition: background .25s, transform .2s; border-radius: 3px; margin-top: 8px;
+      position: relative; overflow: hidden;
+    }
+    .btn-continue::after { content: '→'; margin-left: 10px; }
+    .btn-continue:hover { background: var(--gold); transform: translateY(-2px); }
+    .btn-continue:active { transform: translateY(0); }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); text-decoration: none; margin-top: 14px; letter-spacing: 1px; transition: color .2s; }
+    .back-link:hover { color: var(--gold); }
+
+    /* ── ORDER SUMMARY SIDE ── */
+    .summary-side {
+      background: var(--white);
+      border: 1px solid var(--sand);
+      border-radius: 4px;
+      padding: 28px;
+      position: sticky; top: 24px;
+    }
+    .summary-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 600;
+      color: var(--dark); margin-bottom: 20px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--sand);
+    }
+    .summary-items { margin-bottom: 18px; }
+    .summary-item { display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0e8dc; }
+    .summary-item:last-child { border-bottom: none; }
+    .summary-item-img {
+      width: 56px; height: 56px; border-radius: 4px; background: var(--cream);
+      flex-shrink: 0; overflow: hidden; position: relative;
+    }
+    .summary-item-img img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+    .summary-item-qty {
+      position: absolute; top: -4px; right: -4px;
+      background: var(--gold); color: #fff; width: 18px; height: 18px;
+      border-radius: 50%; font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .summary-item-info { flex: 1; }
+    .summary-item-name { font-size: 13px; font-weight: 700; color: var(--dark); line-height: 1.3; }
+    .summary-item-variant { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .summary-item-price { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600; color: var(--dark); white-space: nowrap; }
+    .coupon-row { display: flex; gap: 8px; margin-bottom: 18px; }
+    .coupon-row input {
+      flex: 1; padding: 11px 14px; background: var(--cream);
+      border: 1.5px solid var(--border); border-radius: 3px;
+      font-size: 13px; font-family: 'Lato', sans-serif; outline: none;
+      color: var(--text); transition: border-color .2s;
+    }
+    .coupon-row input:focus { border-color: var(--gold); }
+    .coupon-row button {
+      padding: 11px 16px; background: var(--sand); border: 1.5px solid var(--border);
+      border-radius: 3px; font-size: 12px; letter-spacing: 1px;
+      text-transform: uppercase; cursor: pointer; color: var(--text);
+      font-family: 'Lato', sans-serif; transition: background .2s;
+      white-space: nowrap;
+    }
+    .coupon-row button:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .summary-line { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; color: var(--muted); }
+    .summary-line.total { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--dark); padding-top: 12px; border-top: 1.5px solid var(--sand); margin-top: 8px; margin-bottom: 0; }
+    .summary-line.free { color: var(--success); }
+    .summary-secure { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 18px; font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+    .summary-badges { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+    .badge-pill { background: var(--cream); border: 1px solid var(--sand); border-radius: 20px; padding: 5px 12px; font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ── TOAST ── */
+    .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--dark); color: var(--cream); padding: 12px 24px; border-radius: 4px; font-size: 13px; letter-spacing: 1px; z-index: 999; transition: transform .3s; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .checkout-layout { grid-template-columns: 1fr; padding: 24px 16px; }
+      .form-side { padding-right: 0; }
+      .summary-side { position: static; margin-top: 32px; }
+      .topbar { padding: 12px 16px; }
+      .topbar-steps { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-row.triple { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <a class="topbar-logo" href="index.html">
+    <img src="images/logo.png" alt="Logo" />
+    <div class="topbar-logo-text">
+      <span class="topbar-logo-ar">السر الجمالي المغربي</span>
+      <span class="topbar-logo-en">Moroccan Beauty Secret</span>
+    </div>
+  </a>
+  <div class="topbar-steps">
+    <div class="step done"><span class="step-num">✓</span> Cart</div>
+    <div class="step-divider"></div>
+    <div class="step active"><span class="step-num">1</span> Information</div>
+    <div class="step-divider"></div>
+    <div class="step"><span class="step-num">2</span> Payment</div>
+  </div>
+  <div class="topbar-secure">🔒 Secure Checkout</div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="checkout-layout">
+
+  <!-- FORM -->
+  <div class="form-side">
+
+    <!-- CONTACT INFO -->
+    <div class="form-section">
+      <h2 class="form-section-title">Contact Information <span>Step 1 of 2</span></h2>
+      <div style="margin-top:18px;">
+        <div class="form-row">
+          <div class="field">
+            <label>First Name <span class="req">*</span></label>
+            <input type="text" id="firstName" placeholder="e.g. Fatima" autocomplete="given-name" />
+            <span class="error-msg">Please enter your first name</span>
+          </div>
+          <div class="field">
+            <label>Last Name <span class="req">*</span></label>
+            <input type="text" id="lastName" placeholder="e.g. Khan" autocomplete="family-name" />
+            <span class="error-msg">Please enter your last name</span>
+          </div>
+        </div>
+        <div class="form-row single" style="margin-bottom:16px;">
+          <div class="field">
+            <label>Email Address <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="yourname@email.com" autocomplete="email" />
+            <span class="error-msg">Please enter a valid email</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHIPPING ADDRESS -->
+    <div class="form-section">
+      <h2 class="form-section-title">Shipping Address</h2>
+      <div style="margin-top:18px;">
+
+        <!-- Country -->
+        <div class="form-row single">
+          <div class="field">
+            <label>Country / Region <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select id="country" onchange="updatePhonePrefix()">
+                <option value="">— Select your country —</option>
+                <optgroup label="Popular">
+                  <option value="IN" data-prefix="+91" selected>🇮🇳 India</option>
+                  <option value="AE" data-prefix="+971">🇦🇪 United Arab Emirates</option>
+                  <option value="SA" data-prefix="+966">🇸🇦 Saudi Arabia</option>
+                  <option value="PK" data-prefix="+92">🇵🇰 Pakistan</option>
+                  <option value="BD" data-prefix="+880">🇧🇩 Bangladesh</option>
+                  <option value="GB" data-prefix="+44">🇬🇧 United Kingdom</option>
+                  <option value="US" data-prefix="+1">🇺🇸 United States</option>
+                  <option value="CA" data-prefix="+1">🇨🇦 Canada</option>
+                  <option value="AU" data-prefix="+61">🇦🇺 Australia</option>
+                </optgroup>
+                <optgroup label="Asia">
+                  <option value="AF" data-prefix="+93">🇦🇫 Afghanistan</option>
+                  <option value="BH" data-prefix="+973">🇧🇭 Bahrain</option>
+                  <option value="CN" data-prefix="+86">🇨🇳 China</option>
+                  <option value="HK" data-prefix="+852">🇭🇰 Hong Kong</option>
+                  <option value="ID" data-prefix="+62">🇮🇩 Indonesia</option>
+                  <option value="IQ" data-prefix="+964">🇮🇶 Iraq</option>
+                  <option value="IR" data-prefix="+98">🇮🇷 Iran</option>
+                  <option value="IL" data-prefix="+972">🇮🇱 Israel</option>
+                  <option value="JP" data-prefix="+81">🇯🇵 Japan</option>
+                  <option value="JO" data-prefix="+962">🇯🇴 Jordan</option>
+                  <option value="KW" data-prefix="+965">🇰🇼 Kuwait</option>
+                  <option value="LB" data-prefix="+961">🇱🇧 Lebanon</option>
+                  <option value="MY" data-prefix="+60">🇲🇾 Malaysia</option>
+                  <option value="MV" data-prefix="+960">🇲🇻 Maldives</option>
+                  <option value="NP" data-prefix="+977">🇳🇵 Nepal</option>
+                  <option value="OM" data-prefix="+968">🇴🇲 Oman</option>
+                  <option value="PH" data-prefix="+63">🇵🇭 Philippines</option>
+                  <option value="QA" data-prefix="+974">🇶🇦 Qatar</option>
+                  <option value="SG" data-prefix="+65">🇸🇬 Singapore</option>
+                  <option value="LK" data-prefix="+94">🇱🇰 Sri Lanka</option>
+                  <option value="SY" data-prefix="+963">🇸🇾 Syria</option>
+                  <option value="TH" data-prefix="+66">🇹🇭 Thailand</option>
+                  <option value="TR" data-prefix="+90">🇹🇷 Turkey</option>
+                  <option value="VN" data-prefix="+84">🇻🇳 Vietnam</option>
+                  <option value="YE" data-prefix="+967">🇾🇪 Yemen</option>
+                </optgroup>
+                <optgroup label="Africa">
+                  <option value="DZ" data-prefix="+213">🇩🇿 Algeria</option>
+                  <option value="EG" data-prefix="+20">🇪🇬 Egypt</option>
+                  <option value="ET" data-prefix="+251">🇪🇹 Ethiopia</option>
+                  <option value="GH" data-prefix="+233">🇬🇭 Ghana</option>
+                  <option value="KE" data-prefix="+254">🇰🇪 Kenya</option>
+                  <option value="LY" data-prefix="+218">🇱🇾 Libya</option>
+                  <option value="MA" data-prefix="+212">🇲🇦 Morocco</option>
+                  <option value="MU" data-prefix="+230">🇲🇺 Mauritius</option>
+                  <option value="NG" data-prefix="+234">🇳🇬 Nigeria</option>
+                  <option value="ZA" data-prefix="+27">🇿🇦 South Africa</option>
+                  <option value="TN" data-prefix="+216">🇹🇳 Tunisia</option>
+                  <option value="UG" data-prefix="+256">🇺🇬 Uganda</option>
+                  <option value="TZ" data-prefix="+255">🇹🇿 Tanzania</option>
+                  <option value="SD" data-prefix="+249">🇸🇩 Sudan</option>
+                </optgroup>
+                <optgroup label="Europe">
+                  <option value="AT" data-prefix="+43">🇦🇹 Austria</option>
+                  <option value="BE" data-prefix="+32">🇧🇪 Belgium</option>
+                  <option value="DK" data-prefix="+45">🇩🇰 Denmark</option>
+                  <option value="FI" data-prefix="+358">🇫🇮 Finland</option>
+                  <option value="FR" data-prefix="+33">🇫🇷 France</option>
+                  <option value="DE" data-prefix="+49">🇩🇪 Germany</option>
+                  <option value="GR" data-prefix="+30">🇬🇷 Greece</option>
+                  <option value="HU" data-prefix="+36">🇭🇺 Hungary</option>
+                  <option value="IE" data-prefix="+353">🇮🇪 Ireland</option>
+                  <option value="IT" data-prefix="+39">🇮🇹 Italy</option>
+                  <option value="NL" data-prefix="+31">🇳🇱 Netherlands</option>
+                  <option value="NO" data-prefix="+47">🇳🇴 Norway</option>
+                  <option value="PL" data-prefix="+48">🇵🇱 Poland</option>
+                  <option value="PT" data-prefix="+351">🇵🇹 Portugal</option>
+                  <option value="RO" data-prefix="+40">🇷🇴 Romania</option>
+                  <option value="RU" data-prefix="+7">🇷🇺 Russia</option>
+                  <option value="ES" data-prefix="+34">🇪🇸 Spain</option>
+                  <option value="SE" data-prefix="+46">🇸🇪 Sweden</option>
+                  <option value="CH" data-prefix="+41">🇨🇭 Switzerland</option>
+                  <option value="UA" data-prefix="+380">🇺🇦 Ukraine</option>
+                </optgroup>
+                <optgroup label="Americas">
+                  <option value="AR" data-prefix="+54">🇦🇷 Argentina</option>
+                  <option value="BR" data-prefix="+55">🇧🇷 Brazil</option>
+                  <option value="CL" data-prefix="+56">🇨🇱 Chile</option>
+                  <option value="CO" data-prefix="+57">🇨🇴 Colombia</option>
+                  <option value="MX" data-prefix="+52">🇲🇽 Mexico</option>
+                  <option value="PE" data-prefix="+51">🇵🇪 Peru</option>
+                  <option value="VE" data-prefix="+58">🇻🇪 Venezuela</option>
+                  <option value="NZ" data-prefix="+64">🇳🇿 New Zealand</option>
+                </optgroup>
+              </select>
+            </div>
+            <span class="error-msg">Please select a country</span>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-row">
+          <div class="field">
+            <label>Phone Number <span class="req">*</span></label>
+            <div class="phone-wrap">
+              <div class="phone-prefix" id="phonePrefix">🇮🇳 +91</div>
+              <input type="tel" id="phone" placeholder="98765 43210" autocomplete="tel" />
+            </div>
+            <span class="error-msg">Please enter a valid phone number</span>
+          </div>
+          <div class="field">
+            <label>Alternate Phone <span style="font-size:10px;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none;">(optional)</span></label>
+            <div class="phone-wrap">
+              <div class="phone-prefix" id="altPhonePrefix">🇮🇳 +91</div>
+              <input type="tel" id="altPhone" placeholder="98765 43210" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Street Address Line 1 -->
+        <div class="form-row single">
+          <div class="field">
+            <label>Street Address <span class="req">*</span></label>
+            <p class="address-sub">Line 1 — House / Flat number & Street name</p>
+            <input type="text" id="address1" placeholder="e.g. 42, Rose Garden Street" autocomplete="address-line1" />
+            <span class="error-msg">Please enter your street address</span>
+          </div>
+        </div>
+
+        <!-- Street Address Line 2 -->
+        <div class="form-row single">
+          <div class="field">
+            <p class="address-sub" style="margin-bottom:6px;">Line 2 — Apartment, Suite, Unit, Building name etc. <span style="color:var(--muted);font-size:10px;">(optional)</span></p>
+            <input type="text" id="address2" placeholder="e.g. Flat 3B, Sunrise Apartments" autocomplete="address-line2" />
+          </div>
+        </div>
+
+        <!-- City / State / Pincode -->
+        <div class="form-row triple">
+          <div class="field">
+            <label>City / Town <span class="req">*</span></label>
+            <input type="text" id="city" placeholder="e.g. Mumbai" autocomplete="address-level2" />
+            <span class="error-msg">Required</span>
+          </div>
+          <div class="field">
+            <label>State / Province <span class="req">*</span></label>
+            <input type="text" id="state" placeholder="e.g. Maharashtra" autocomplete="address-level1" />
+            <span class="error-msg">Required</span>
+          </div>
+          <div class="field">
+            <label>PIN / ZIP Code <span class="req">*</span></label>
+            <input type="text" id="pincode" placeholder="e.g. 400001" autocomplete="postal-code" />
+            <span class="error-msg">Required</span>
+          </div>
+        </div>
+
+        <!-- Save address -->
+        <div class="checkbox-row" style="margin-bottom:8px;">
+          <input type="checkbox" id="saveAddress" />
+          <label for="saveAddress">Save this address for future orders</label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="sameAsBilling" />
+          <label for="sameAsBilling">Billing address same as shipping address</label>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ORDER NOTES -->
+    <div class="form-section">
+      <h2 class="form-section-title">Order Notes <span style="font-size:11px;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none;">Optional</span></h2>
+      <div style="margin-top:16px;">
+        <div class="field">
+          <label>Special Instructions</label>
+          <textarea id="notes" placeholder="Any specific delivery instructions, gift message, or preferences..." rows="3"
+            style="background:var(--input-bg);border:1.5px solid var(--border);border-radius:3px;padding:13px 16px;font-size:14px;font-family:'Lato',sans-serif;color:var(--text);resize:vertical;outline:none;transition:border-color .2s;width:100%;"
+            onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <button class="btn-continue" onclick="proceedToPayment()">Continue to Payment</button>
+    <br>
+    <a class="back-link" href="index.html">← Return to Shop</a>
+  </div>
+
+  <!-- ORDER SUMMARY -->
+  <div class="summary-side">
+    <p class="summary-title">Order Summary</p>
+
+    <div class="summary-items" id="summaryItems">
+      <!-- Populated by JS from localStorage / default items -->
+      <div class="summary-item">
+        <div class="summary-item-img">
+          <img src="images/nila-powder.png" alt="Nila Powder" />
+          <span class="summary-item-qty">1</span>
+        </div>
+        <div class="summary-item-info">
+          <p class="summary-item-name">Nila Powder</p>
+          <p class="summary-item-variant">100g · Traditional Mask</p>
+        </div>
+        <span class="summary-item-price">₹1,299</span>
+      </div>
+    </div>
+
+    <!-- Coupon -->
+    <div class="coupon-row">
+      <input type="text" id="couponInput" placeholder="Discount code" />
+      <button onclick="applyCoupon()">Apply</button>
+    </div>
+
+    <!-- Totals -->
+    <div class="summary-line"><span>Subtotal</span><span id="subtotal">₹1,299</span></div>
+    <div class="summary-line free"><span>🚚 Shipping</span><span id="shipping">Free</span></div>
+    <div class="summary-line"><span>Tax (18% GST)</span><span id="tax">₹234</span></div>
+    <div class="summary-line" id="discountRow" style="display:none;color:var(--success)"><span>🏷️ Discount</span><span id="discountAmt">—</span></div>
+    <div class="summary-line total"><span>Total</span><span id="grandTotal">₹1,533</span></div>
+
+    <div class="summary-secure">🔒 SSL Encrypted · 100% Secure</div>
+    <div class="summary-badges">
+      <span class="badge-pill">✦ Free Returns</span>
+      <span class="badge-pill">✦ Authentic</span>
+      <span class="badge-pill">✦ Handcrafted</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── Phone prefix update based on country selection
+  const prefixMap = {};
+  document.querySelectorAll('#country option[data-prefix]').forEach(opt => {
+    prefixMap[opt.value] = { prefix: opt.getAttribute('data-prefix'), flag: opt.text.slice(0,2) };
+  });
+
+  function updatePhonePrefix() {
+    const sel = document.getElementById('country');
+    const val = sel.value;
+    const info = prefixMap[val] || { prefix: '', flag: '🌍' };
+    const label = info.flag + ' ' + info.prefix;
+    document.getElementById('phonePrefix').textContent = label;
+    document.getElementById('altPhonePrefix').textContent = label;
+  }
+
+  // ── Validation
+  function validate() {
+    let ok = true;
+    const required = [
+      { id: 'firstName', check: v => v.trim().length >= 2 },
+      { id: 'lastName', check: v => v.trim().length >= 2 },
+      { id: 'email', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+      { id: 'country', check: v => v !== '' },
+      { id: 'phone', check: v => v.replace(/\D/g,'').length >= 7 },
+      { id: 'address1', check: v => v.trim().length >= 5 },
+      { id: 'city', check: v => v.trim().length >= 2 },
+      { id: 'state', check: v => v.trim().length >= 2 },
+      { id: 'pincode', check: v => v.trim().length >= 3 },
+    ];
+    required.forEach(({ id, check }) => {
+      const el = document.getElementById(id);
+      const valid = check(el.value);
+      el.classList.toggle('error', !valid);
+      if (!valid) ok = false;
+    });
+    return ok;
+  }
+
+  // ── Collect & save form data to sessionStorage
+  function collectForm() {
+    return {
+      firstName: document.getElementById('firstName').value.trim(),
+      lastName: document.getElementById('lastName').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      country: document.getElementById('country').value,
+      phone: document.getElementById('phonePrefix').textContent + ' ' + document.getElementById('phone').value.trim(),
+      altPhone: document.getElementById('altPhonePrefix').textContent + ' ' + document.getElementById('altPhone').value.trim(),
+      address1: document.getElementById('address1').value.trim(),
+      address2: document.getElementById('address2').value.trim(),
+      city: document.getElementById('city').value.trim(),
+      state: document.getElementById('state').value.trim(),
+      pincode: document.getElementById('pincode').value.trim(),
+      notes: document.getElementById('notes').value.trim(),
+    };
+  }
+
+  function proceedToPayment() {
+    if (!validate()) {
+      showToast('⚠️ Please fill in all required fields');
+      const firstError = document.querySelector('input.error, select.error');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const data = collectForm();
+    try { sessionStorage.setItem('checkoutInfo', JSON.stringify(data)); } catch(e) {}
+    showToast('✦ Proceeding to payment…');
+    setTimeout(() => { window.location.href = 'payment.html'; }, 1000);
+  }
+
+  // ── Coupon
+  const coupons = { 'MOROCCO10': 10, 'BEAUTY15': 15, 'RITUAL20': 20 };
+  let appliedDiscount = 0;
+
+  function applyCoupon() {
+    const code = document.getElementById('couponInput').value.trim().toUpperCase();
+    if (coupons[code]) {
+      appliedDiscount = coupons[code];
+      showToast(`✅ Coupon applied! ${appliedDiscount}% off`);
+      document.getElementById('discountRow').style.display = 'flex';
+      updateTotals();
+    } else {
+      showToast('❌ Invalid coupon code');
+    }
+  }
+
+  function updateTotals() {
+    const subtotal = 1299;
+    const tax = Math.round(subtotal * 0.18);
+    const discount = Math.round(subtotal * appliedDiscount / 100);
+    const total = subtotal + tax - discount;
+    document.getElementById('tax').textContent = '₹' + tax.toLocaleString('en-IN');
+    document.getElementById('discountAmt').textContent = '−₹' + discount.toLocaleString('en-IN');
+    document.getElementById('grandTotal').textContent = '₹' + total.toLocaleString('en-IN');
+  }
+
+  // ── Toast
+  let toastTimer;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  // ── Remove red border on input
+  document.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', () => el.classList.remove('error'));
+  });
+
+  // ── Pre-fill if returning from payment page
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('checkoutInfo') || '{}');
+    if (saved.firstName) document.getElementById('firstName').value = saved.firstName;
+    if (saved.lastName) document.getElementById('lastName').value = saved.lastName;
+    if (saved.email) document.getElementById('email').value = saved.email;
+    if (saved.city) document.getElementById('city').value = saved.city;
+    if (saved.state) document.getElementById('state').value = saved.state;
+    if (saved.pincode) document.getElementById('pincode').value = saved.pincode;
+    if (saved.address1) document.getElementById('address1').value = saved.address1;
+    if (saved.address2) document.getElementById('address2').value = saved.address2;
+    if (saved.notes) document.getElementById('notes').value = saved.notes;
+  } catch(e) {}
+</script>
+</body>
+</html>
